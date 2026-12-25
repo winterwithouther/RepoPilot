@@ -1,2 +1,4 @@
 .venv/
 .repopilot/
+__pycache__/
+*.py[cod]
