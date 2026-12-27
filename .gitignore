@@ -41,3 +41,6 @@ Desktop.ini
 coverage/
 .coverage
 htmlcov/
+
+# Environments
+.venv/
