@@ -6,7 +6,27 @@ build-backend = "setuptools.build_meta"
 name = "repopilot"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["fastapi>=0.141.1,<0.142"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18,<3",
+    "mypy>=2,<3",
+    "pytest>=9,<10",
+    "ruff>=0.17,<1",
+]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "."]
+include = ["repopilot", "repopilot.*", "backend.api", "backend.api.*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+explicit_package_bases = true
